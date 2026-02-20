@@ -1,0 +1,45 @@
+[gd_scene load_steps=7 format=3 uid="uid://do37yvtr6lepg"]
+
+[ext_resource type="PackedScene" uid="uid://dj7nrnjyj7403" path="res://scenes/background/background.tscn" id="1_q5d1x"]
+[ext_resource type="PackedScene" uid="uid://83y4ln85lytk" path="res://scenes/platform/platform.tscn" id="2_42ana"]
+[ext_resource type="PackedScene" uid="uid://wyhjua8owwfo" path="res://scenes/player/player.tscn" id="3_0y5gt"]
+[ext_resource type="Script" uid="uid://c7jhkg3ap72yp" path="res://scenes/level_01/player_camera.gd" id="4_42ana"]
+[ext_resource type="PackedScene" uid="uid://dq1x4b51i7pmv" path="res://scenes/enemies/demon/demon.tscn" id="5_0y5gt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0y5gt"]
+size = Vector2(2294, 9)
+
+[node name="level_01" type="Node2D"]
+
+[node name="background" parent="." instance=ExtResource("1_q5d1x")]
+
+[node name="platform" parent="." instance=ExtResource("2_42ana")]
+
+[node name="Player" parent="." instance=ExtResource("3_0y5gt")]
+position = Vector2(53, 237)
+
+[node name="player_camera" type="Camera2D" parent="."]
+limit_left = 0
+limit_top = 0
+limit_bottom = 320
+script = ExtResource("4_42ana")
+player_path = NodePath("../Player")
+
+[node name="killzone" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killzone"]
+position = Vector2(1150, 334.5)
+shape = SubResource("RectangleShape2D_0y5gt")
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Demon" parent="Enemies" instance=ExtResource("5_0y5gt")]
+position = Vector2(606, 237)
+
+[node name="Demon2" parent="Enemies" instance=ExtResource("5_0y5gt")]
+position = Vector2(1481, 196)
+
+[node name="Demon3" parent="Enemies" instance=ExtResource("5_0y5gt")]
+position = Vector2(1074, 220)
+
+[connection signal="body_entered" from="killzone" to="Player" method="_on_killzone_body_entered"]

@@ -1,0 +1,69 @@
+[gd_scene load_steps=5 format=3 uid="uid://dj7nrnjyj7403"]
+
+[ext_resource type="Texture2D" uid="uid://dgmgamt7kq0tv" path="res://assets/Clouds/Clouds blue+pink/1.png" id="1_ewwm8"]
+[ext_resource type="Texture2D" uid="uid://dfruj467vtyys" path="res://assets/Clouds/Clouds blue+pink/2.png" id="2_jjv1t"]
+[ext_resource type="Texture2D" uid="uid://p8kivm5sy6he" path="res://assets/Clouds/Clouds blue+pink/3.png" id="3_03sym"]
+[ext_resource type="Texture2D" uid="uid://dveq6osqqdmgv" path="res://assets/Clouds/Clouds blue+pink/4.png" id="4_tp5tj"]
+
+[node name="background" type="Node2D"]
+texture_filter = 1
+
+[node name="layer4" type="Parallax2D" parent="."]
+texture_filter = 1
+texture_repeat = 3
+scroll_scale = Vector2(0.1, 0.1)
+repeat_size = Vector2(1152, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="layer4"]
+texture = ExtResource("1_ewwm8")
+centered = false
+
+[node name="Sprite2D2" type="Sprite2D" parent="layer4"]
+texture = ExtResource("1_ewwm8")
+centered = false
+offset = Vector2(576, 0)
+
+[node name="layer3" type="Parallax2D" parent="."]
+texture_filter = 1
+texture_repeat = 3
+scroll_scale = Vector2(0.1, 0.1)
+repeat_size = Vector2(1152, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="layer3"]
+texture = ExtResource("2_jjv1t")
+centered = false
+
+[node name="Sprite2D2" type="Sprite2D" parent="layer3"]
+texture = ExtResource("2_jjv1t")
+centered = false
+offset = Vector2(576, 0)
+
+[node name="layer2" type="Parallax2D" parent="."]
+texture_filter = 1
+texture_repeat = 3
+scroll_scale = Vector2(0.4, 0.4)
+repeat_size = Vector2(1152, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="layer2"]
+texture = ExtResource("3_03sym")
+centered = false
+
+[node name="Sprite2D2" type="Sprite2D" parent="layer2"]
+texture = ExtResource("3_03sym")
+centered = false
+offset = Vector2(576, 0)
+
+[node name="layer1" type="Parallax2D" parent="."]
+texture_filter = 1
+texture_repeat = 3
+scroll_scale = Vector2(0.6, 0.6)
+repeat_size = Vector2(1152, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="layer1"]
+texture = ExtResource("4_tp5tj")
+centered = false
+
+[node name="Sprite2D2" type="Sprite2D" parent="layer1"]
+texture = ExtResource("4_tp5tj")
+centered = false
+offset = Vector2(576, 0)
